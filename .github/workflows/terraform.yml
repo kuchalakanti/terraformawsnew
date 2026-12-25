@@ -1,8 +1,8 @@
 name: Terraform_Deploy
-on: 
-  pull_request:
-    branches:
-      - main
+on: work
+permissions:
+    id-token: write
+    contents: read
 jobs:
   plan:
    runs-on: ubuntu-latest
@@ -14,9 +14,14 @@ jobs:
        with:
          terraform_version: 1.8.5
      - name: AWS authentication using OIDC
-       uses: aws-actions/configure-aws-credentials@v4
+       uses: aws-actions/configure-aws-credentials@v6.3.3
        with:
           role-to-assume: arn:aws:iam::713881819579:role/github-oidc-vcubedemorole
-          role-session-name: github-actions
-          aws-region: ap-south-1
+           aws-region: ap-south-1
+     - name: Terraform init
+       run: terraform init
+     - name: terraform validate
+       run: terraform validate
+     - name : terraform plan
+       run : terraform plan
       
