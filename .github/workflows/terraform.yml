@@ -1,0 +1,22 @@
+name: Terraform_Deploy
+on: 
+  pull_request:
+    branches:
+      - main
+jobs:
+  plan:
+   runs-on: ubuntu-latest
+   steps:
+     - name: Repo checkout
+       uses: actions/checkout@v4
+     - name: Terraform installation on Agent machine
+       uses: hashicorp/setup-terraform@v3
+       with:
+         terraform_version: 1.8.5
+     - name: AWS authentication using OIDC
+       uses: aws-actions/configure-aws-credentials@v4
+       with:
+          role-to-assume: arn:aws:iam::713881819579:role/github-oidc-vcubedemorole
+          role-session-name: github-actions
+          aws-region: ap-south-1
+      
