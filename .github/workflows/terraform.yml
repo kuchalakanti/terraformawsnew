@@ -11,8 +11,9 @@ jobs:
        with:
          terraform_version: 1.8.5
      - name: AWS authentication using OIDC
-       uses: aws-actions/configure-aws-credentials@v6.3.3
+       uses: aws-actions/configure-aws-credentials@v4
        with:
           role-to-assume: arn:aws:iam::713881819579:role/github-oidc-vcubedemorole
+          role-session-name: github-actions
           aws-region: ap-south-1
       
